@@ -9,7 +9,7 @@ public class NavigationPropertiesRepository(AppDbContext context)
 public abstract class TestsBase
 {
     protected const string TextRecordsName = nameof(EntityWithNavigationProperty.TextRecords);
-    protected EfRepositoryTestHelper Helper;
+    private EfRepositoryTestHelper _helper;
     protected NavigationPropertiesRepository Repository;
 
     protected static readonly List<EntityWithNavigationProperty> TestData =
@@ -39,14 +39,14 @@ public abstract class TestsBase
     [SetUp]
     public void SetUp()
     {
-        Helper = EfRepositoryTestHelper.CreateRepositoryHelper();
-        Repository = Helper.GetNavigationPropertiesRepository(TestData);
+        _helper = EfRepositoryTestHelper.CreateRepositoryHelper();
+        Repository = _helper.GetNavigationPropertiesRepository(TestData);
     }
 
     [TearDown]
     public async Task TearDown()
     {
         await Repository.DisposeAsync();
-        await Helper.DisposeAsync();
+        await _helper.DisposeAsync();
     }
 }

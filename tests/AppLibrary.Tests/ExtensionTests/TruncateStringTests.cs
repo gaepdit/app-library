@@ -65,8 +65,8 @@ public class TruncateStringTests
     [Test]
     public void Truncate_WithLongerCustomSuffix_ReturnsTruncatedValueAndSuffix()
     {
-        var result = "abcde".Truncate(maxLength: 4, suffix: "xy");
-        result.Should().Be("abxy");
+        var result = "abcde".Truncate(maxLength: 4, suffix: "by");
+        result.Should().Be("abby");
     }
 
     [Test]

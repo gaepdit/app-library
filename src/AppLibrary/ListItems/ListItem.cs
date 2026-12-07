@@ -13,5 +13,5 @@ public static class SelectListExtensions
 {
     public static SelectList ToSelectList<TKey>(this IEnumerable<ListItem<TKey>> listItems)
         where TKey : IEquatable<TKey> =>
-        new(listItems, nameof(ListItem<TKey>.Id), nameof(ListItem<TKey>.Name));
+        new(listItems, nameof(ListItem<>.Id), nameof(ListItem<>.Name));
 }

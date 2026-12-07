@@ -25,7 +25,7 @@ public abstract class AuditableSoftDeleteEntity<TKey, TUserKey> : AuditableEntit
     public void SetNotDeleted()
     {
         IsDeleted = false;
-        DeletedAt = default;
+        DeletedAt = null;
         DeletedById = default;
     }
 }

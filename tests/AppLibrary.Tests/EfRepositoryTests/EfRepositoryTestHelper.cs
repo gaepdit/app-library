@@ -43,7 +43,7 @@ public sealed class EfRepositoryTestHelper : IDisposable, IAsyncDisposable
         _context.Database.EnsureClean();
     }
 
-    /// Creates a new Sqlite database and returns a RepositoryHelper.
+    /// Creates a new SQLite database and returns a RepositoryHelper.
     public static EfRepositoryTestHelper CreateRepositoryHelper() => new();
 
     /// Creates a SQL Server database and returns a RepositoryHelper. Use of this method requires that
