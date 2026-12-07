@@ -58,7 +58,7 @@ public static class ApiUtilities
     /// <returns>The combined URL.</returns>
     public static Uri UrlCombine(Uri baseUrl, string? relativeUrl)
     {
-        Guard.NotNull(baseUrl);
+        ArgumentNullException.ThrowIfNull(baseUrl);
         if (!baseUrl.IsAbsoluteUri) throw new ArgumentOutOfRangeException(nameof(baseUrl));
 
         if (string.IsNullOrEmpty(relativeUrl)) return baseUrl;

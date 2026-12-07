@@ -2,7 +2,7 @@ using GaEpd.AppLibrary.GuardClauses;
 
 namespace AppLibrary.Tests.GuardClausesTests;
 
-public class NotNull
+public class NotNullOrWhiteSpace
 {
     [Test]
     public void DoesNotThrowGivenValidValue()
