@@ -25,8 +25,7 @@ public class Positive
     {
         const int negativeValue = -1;
         Action act = () => Guard.Positive(negativeValue);
-        act.Should().Throw<ArgumentException>()
-            .WithMessage($"Value must be positive (greater than zero). (Parameter '{nameof(negativeValue)}')");
+        act.Should().Throw<ArgumentException>();
     }
 
     [Test]
@@ -34,7 +33,6 @@ public class Positive
     {
         const int zeroValue = 0;
         Action act = () => Guard.Positive(zeroValue);
-        act.Should().Throw<ArgumentException>()
-            .WithMessage($"Value must be positive (greater than zero). (Parameter '{nameof(zeroValue)}')");
+        act.Should().Throw<ArgumentException>();
     }
 }

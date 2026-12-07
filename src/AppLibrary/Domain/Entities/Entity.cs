@@ -1,4 +1,6 @@
-﻿namespace GaEpd.AppLibrary.Domain.Entities;
+﻿using GaEpd.AppLibrary.GuardClauses;
+
+namespace GaEpd.AppLibrary.Domain.Entities;
 
 public abstract class Entity<TKey> : IEntity<TKey>
     where TKey : IEquatable<TKey>
@@ -6,11 +8,7 @@ public abstract class Entity<TKey> : IEntity<TKey>
     public TKey Id
     {
         get => field ?? throw new InvalidOperationException($"Uninitialized property: {nameof(Id)}");
-        protected set
-        {
-            ArgumentNullException.ThrowIfNull(field);
-            field = value;
-        }
+        protected set => field = Guard.NotNull(value);
     }
 
     protected Entity() { }

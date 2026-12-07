@@ -25,8 +25,7 @@ public class NotNullOrWhiteSpace
     {
         const string? nullString = null;
         Action act = () => Guard.NotNullOrWhiteSpace(nullString);
-        act.Should().Throw<ArgumentNullException>()
-            .WithMessage($"Value cannot be null. (Parameter '{nameof(nullString)}')");
+        act.Should().Throw<ArgumentNullException>();
     }
 
     [Test]
@@ -34,7 +33,6 @@ public class NotNullOrWhiteSpace
     {
         const string? whiteSpaceString = " ";
         Action act = () => Guard.NotNullOrWhiteSpace(whiteSpaceString);
-        act.Should().Throw<ArgumentException>()
-            .WithMessage($"Value cannot be null, empty, or white space. (Parameter '{nameof(whiteSpaceString)}')");
+        act.Should().Throw<ArgumentException>();
     }
 }

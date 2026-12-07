@@ -5,11 +5,17 @@ namespace GaEpd.AppLibrary.GuardClauses;
 
 public static class Guard
 {
+    public static T NotNull<T>(
+        [NotNull] T value,
+        [CallerArgumentExpression("value")] string? parameterName = null) =>
+        value ?? throw new ArgumentNullException(parameterName);
+
     public static string NotNullOrWhiteSpace(
         [NotNull] string? value,
         [CallerArgumentExpression("value")] string? parameterName = null)
     {
-        ArgumentNullException.ThrowIfNull(value);
+        // The original parameter name should be passed through so that the correct name is returned to the original caller.
+        NotNull(value, parameterName);
 
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException("Value cannot be null, empty, or white space.", parameterName);

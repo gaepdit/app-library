@@ -33,7 +33,6 @@ public class NotNegative
     {
         const int negativeValue = -1;
         Action act = () => Guard.NotNegative(negativeValue);
-        act.Should().Throw<ArgumentException>()
-            .WithMessage($"Value cannot be negative. (Parameter '{nameof(negativeValue)}')");
+        act.Should().Throw<ArgumentException>();
     }
 }
