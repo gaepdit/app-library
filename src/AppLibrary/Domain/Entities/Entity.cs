@@ -1,4 +1,6 @@
-﻿namespace GaEpd.AppLibrary.Domain.Entities;
+﻿using GaEpd.AppLibrary.GuardClauses;
+
+namespace GaEpd.AppLibrary.Domain.Entities;
 
 public abstract class Entity<TKey> : IEntity<TKey>
     where TKey : IEquatable<TKey>
