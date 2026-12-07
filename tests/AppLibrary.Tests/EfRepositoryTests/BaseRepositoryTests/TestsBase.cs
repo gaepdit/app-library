@@ -10,7 +10,7 @@ public abstract class TestsBase
     protected EfRepositoryTestHelper Helper;
     protected TestRepository Repository;
 
-    protected static readonly List<TestEntity> TestData =
+    private static readonly List<TestEntity> TestData =
     [
         new() { Id = Guid.NewGuid(), Note = "Abc" },
         new() { Id = Guid.NewGuid(), Note = "Def" },

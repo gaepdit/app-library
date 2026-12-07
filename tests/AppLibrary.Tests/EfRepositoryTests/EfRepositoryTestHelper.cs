@@ -6,8 +6,7 @@ using AppLibrary.Tests.EfRepositoryTests.ProjectDerivedEntityTests;
 using AppLibrary.Tests.EfRepositoryTests.ProjectToTests;
 using AppLibrary.Tests.RepositoryTestHelpers;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.CompilerServices;
-using TestSupport.EfHelpers;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace AppLibrary.Tests.EfRepositoryTests;
 
@@ -29,33 +28,17 @@ public sealed class EfRepositoryTestHelper : IDisposable, IAsyncDisposable
     /// Constructor used by <see cref="CreateRepositoryHelper"/>.
     private EfRepositoryTestHelper()
     {
-        _options = SqliteInMemory.CreateOptions<AppDbContext>();
+        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .LogTo(Console.WriteLine, events: [RelationalEventId.CommandExecuted])
+            .EnableDetailedErrors().EnableSensitiveDataLogging();
+        _options = optionsBuilder.Options;
         _context = new AppDbContext(_options);
         _context.Database.EnsureCreated();
     }
 
-    /// Constructor used by <see cref="CreateSqlServerRepositoryHelper"/>.
-    private EfRepositoryTestHelper(object callingClass, string callingMember)
-    {
-        _options = callingClass.CreateUniqueMethodOptions<AppDbContext>(callingMember: callingMember,
-            builder: opts => opts.UseSqlServer());
-        _context = new AppDbContext(_options);
-        _context.Database.EnsureClean();
-    }
-
     /// Creates a new SQLite database and returns a RepositoryHelper.
     public static EfRepositoryTestHelper CreateRepositoryHelper() => new();
-
-    /// Creates a SQL Server database and returns a RepositoryHelper. Use of this method requires that
-    /// an "appsettings.json" exists in the project root with a connection string named "UnitTestConnection".
-    /// 
-    /// The `callingClass` and `callingMember` parameters are used to generate a unique database for each unit test method.
-    /// 
-    /// `callingClass`: Enter `this`. The class of the unit test method requesting the Repository Helper.
-    /// `callingMember`: Do not enter. The unit test method requesting the Repository Helper. This is filled in by the compiler.
-    public static EfRepositoryTestHelper CreateSqlServerRepositoryHelper(
-        object callingClass, [CallerMemberName] string callingMember = "") =>
-        new(callingClass, callingMember);
 
     /// Stops tracking all currently tracked entities.
     /// See https://github.com/JonPSmith/EfCore.TestSupport/wiki/Using-SQLite-in-memory-databases#1-best-approach-one-instance-and-use-changetrackerclear

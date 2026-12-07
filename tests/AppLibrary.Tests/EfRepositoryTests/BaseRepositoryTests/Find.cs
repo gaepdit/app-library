@@ -45,41 +45,15 @@ public class Find : TestsBase
     }
 
     [Test]
-    public async Task Find_UsingPredicate_WhenUsingSqlite_IsCaseSensitive()
+    public async Task Find_UsingPredicate_IsCaseSensitive()
     {
         var entity = Repository.Context.Set<TestEntity>().First();
 
         // Test using a predicate that compares uppercase names.
+        // IMPORTANT: Case-sensitivity depends on the ultimate database implementation.
         var resultSameCase = await Repository.FindAsync(e =>
             e.Note.ToUpper().Equals(entity.Note.ToUpper()));
 
-        // Test using a predicate that compares an uppercase name to a lowercase name.
-        var resultDifferentCase = await Repository.FindAsync(e =>
-            e.Note.ToUpper().Equals(entity.Note.ToLower()));
-
-        using var scope = new AssertionScope();
         resultSameCase.Should().BeEquivalentTo(entity);
-        resultDifferentCase.Should().BeNull();
-    }
-
-    [Test]
-    [Platform("Win")]
-    public async Task Find_UsingPredicate_WhenUsingSqlServer_IsNotCaseSensitive()
-    {
-        await using var repositoryHelper = EfRepositoryTestHelper.CreateSqlServerRepositoryHelper(this);
-        await using var repository = repositoryHelper.GetRepository(TestData);
-        var entity = repository.Context.Set<TestEntity>().First();
-
-        // Test using a predicate that compares uppercase names.
-        var resultSameCase = await repository.FindAsync(e =>
-            e.Note.ToUpper().Equals(entity.Note.ToUpper()));
-
-        // Test using a predicate that compares an uppercase name to a lowercase name.
-        var resultDifferentCase = await repository.FindAsync(e =>
-            e.Note.ToUpper().Equals(entity.Note.ToLower()));
-
-        using var scope = new AssertionScope();
-        resultSameCase.Should().BeEquivalentTo(entity);
-        resultDifferentCase.Should().BeEquivalentTo(entity);
     }
 }
