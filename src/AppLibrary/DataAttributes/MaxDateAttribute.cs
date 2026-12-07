@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace GaEpd.AppLibrary.DataAttributes;
 
 /// <summary>
@@ -37,5 +39,5 @@ public class MaxDateAttribute : Attribute
     /// <summary>
     /// Gets the maximum date value as a string formatted for the HTML date input "max" attribute.
     /// </summary>
-    public string? MaxDateValue => MaxDate?.ToString(HtmlInputDate);
+    public string? MaxDateValue => MaxDate?.ToString(HtmlInputDate, CultureInfo.InvariantCulture);
 }

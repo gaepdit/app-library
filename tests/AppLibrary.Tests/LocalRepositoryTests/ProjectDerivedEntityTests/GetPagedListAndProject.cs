@@ -69,7 +69,7 @@ public class GetPagedListAndProject : TestsBase
     {
         // Arrange
         var expected = TestData.Where(e => e is EntityWithChildProperty)
-            .OrderBy(entity => entity.Note).ToList();
+            .OrderBy(entity => entity.Note, StringComparer.OrdinalIgnoreCase).ToList();
         var paging = new PaginatedRequest(1, expected.Count, nameof(TestEntity.Note));
 
         // Act
@@ -86,7 +86,7 @@ public class GetPagedListAndProject : TestsBase
     {
         // Arrange
         var expected = TestData.Where(e => e is EntityWithChildProperty)
-            .OrderByDescending(entity => entity.Note).ToList();
+            .OrderByDescending(entity => entity.Note, StringComparer.OrdinalIgnoreCase).ToList();
         var paging = new PaginatedRequest(1, expected.Count, $"{nameof(EntityDto.Note)} desc");
 
         // Act

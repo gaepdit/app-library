@@ -7,7 +7,8 @@ public class GetOrderedList : TestsBase
     {
         var result = await Repository.GetOrderedListAsync();
 
-        result.Should().BeEquivalentTo(Repository.Items.OrderBy(entity => entity.Name));
+        result.Should()
+            .BeEquivalentTo(Repository.Items.OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase));
     }
 
     [Test]
@@ -25,7 +26,7 @@ public class GetOrderedList : TestsBase
     {
         var expected = Repository.Items
             .Where(entity => entity.Name.Contains(UsefulSuffix))
-            .OrderBy(entity => entity.Name);
+            .OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase);
 
         var result = await Repository.GetOrderedListAsync(entity => entity.Name.Contains("def"));
 

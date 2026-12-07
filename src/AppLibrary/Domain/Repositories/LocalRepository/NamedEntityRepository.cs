@@ -18,13 +18,13 @@ public abstract class NamedEntityRepository<TEntity>(IEnumerable<TEntity> items)
 
     public async Task<IReadOnlyCollection<TEntity>> GetOrderedListAsync(CancellationToken token = default) =>
         await Task.FromResult<IReadOnlyCollection<TEntity>>(Items
-            .OrderBy(entity => entity.Name).ThenBy(entity => entity.Id)
+            .OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase).ThenBy(entity => entity.Id)
             .ToList()).ConfigureAwait(false);
 
     public async Task<IReadOnlyCollection<TEntity>> GetOrderedListAsync(Expression<Func<TEntity, bool>> predicate,
         CancellationToken token = default) =>
         await Task.FromResult<IReadOnlyCollection<TEntity>>(Items
             .Where(predicate.Compile())
-            .OrderBy(entity => entity.Name).ThenBy(entity => entity.Id)
+            .OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase).ThenBy(entity => entity.Id)
             .ToList()).ConfigureAwait(false);
 }

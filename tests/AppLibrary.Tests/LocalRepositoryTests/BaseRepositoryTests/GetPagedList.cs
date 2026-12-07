@@ -54,7 +54,7 @@ public class GetPagedList : TestsBase
     public async Task GivenAscSorting_ReturnsAscSortedList()
     {
         // Arrange
-        var expected = Repository.Items.OrderBy(entity => entity.Note).ToList();
+        var expected = Repository.Items.OrderBy(entity => entity.Note, StringComparer.OrdinalIgnoreCase).ToList();
         var paging = new PaginatedRequest(1, expected.Count, nameof(TestEntity.Note));
 
         // Act
@@ -68,7 +68,8 @@ public class GetPagedList : TestsBase
     public async Task GivenDescSorting_ReturnsDescSortedList()
     {
         // Arrange
-        var expected = Repository.Items.OrderByDescending(entity => entity.Note).ToList();
+        var expected = Repository.Items.OrderByDescending(entity => entity.Note, StringComparer.OrdinalIgnoreCase)
+            .ToList();
         var paging = new PaginatedRequest(1, expected.Count, $"{nameof(TestEntity.Note)} desc");
 
         // Act

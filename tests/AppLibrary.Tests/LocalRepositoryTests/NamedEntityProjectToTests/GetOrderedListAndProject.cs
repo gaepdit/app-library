@@ -8,7 +8,7 @@ public class GetOrderedListAndProject : TestsBase
     public async Task GetOrderedList_ReturnsAllEntitiesAsDto()
     {
         // Arrange
-        var expected = TestData.OrderBy(e => e.Name).ToList();
+        var expected = TestData.OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
 
         // Act
         var result = await Repository.GetOrderedListAsync<NamedEntityWithChildPropertyDto>(Mapper!);
@@ -35,7 +35,7 @@ public class GetOrderedListAndProject : TestsBase
         // Arrange
         var expected = TestData
             .Where(entity => entity.Name.Contains(UsefulSuffix))
-            .OrderBy(entity => entity.Name).ToList();
+            .OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase).ToList();
 
         // Act
         var result =
