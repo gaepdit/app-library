@@ -1,4 +1,5 @@
 using GaEpd.AppLibrary.DataAttributes;
+using System.Globalization;
 
 namespace AppLibrary.Tests.DataAttributeTests;
 
@@ -11,8 +12,8 @@ public class PositiveNumberAttributeTests
         var attribute = new PositiveDecimalAttribute();
 
         // Assert
-        Convert.ToDecimal(attribute.Maximum).Should().Be(decimal.MaxValue);
-        Convert.ToDecimal(attribute.Minimum).Should().Be(0);
+        Convert.ToDecimal(attribute.Maximum, CultureInfo.InvariantCulture).Should().Be(decimal.MaxValue);
+        Convert.ToDecimal(attribute.Minimum, CultureInfo.InvariantCulture).Should().Be(0);
     }
 
     [Test]

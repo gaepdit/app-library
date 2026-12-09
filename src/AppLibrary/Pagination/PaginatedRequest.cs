@@ -1,4 +1,6 @@
-﻿namespace GaEpd.AppLibrary.Pagination;
+﻿using GaEpd.AppLibrary.GuardClauses;
+
+namespace GaEpd.AppLibrary.Pagination;
 
 public class PaginatedRequest(int pageNumber, int pageSize, string sorting) : IPaginatedRequest
 {

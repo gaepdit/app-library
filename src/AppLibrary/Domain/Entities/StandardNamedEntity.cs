@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using GaEpd.AppLibrary.GuardClauses;
+using System.Text;
 
 namespace GaEpd.AppLibrary.Domain.Entities;
 

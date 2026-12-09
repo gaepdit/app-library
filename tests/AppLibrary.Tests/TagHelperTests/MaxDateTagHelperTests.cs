@@ -3,6 +3,7 @@ using GaEpd.AppLibrary.TagHelpers;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using System.Globalization;
 
 namespace AppLibrary.Tests.TagHelperTests;
 
@@ -40,7 +41,7 @@ public class MaxDateTagHelperTests
         tagHelper.Process(context, output);
 
         // Assert
-        var expectedMax = DateTime.Today.ToString(MaxDateAttribute.HtmlInputDate);
+        var expectedMax = DateTime.Today.ToString(MaxDateAttribute.HtmlInputDate, CultureInfo.InvariantCulture);
         output.Attributes["max"].Value.Should().Be(expectedMax);
     }
 
@@ -80,7 +81,8 @@ public class MaxDateTagHelperTests
 
         // Assert
         output.Attributes["max"].Value.Should()
-            .Be(DateOnly.FromDateTime(DateTime.Now).AddDays(2).ToString(MaxDateAttribute.HtmlInputDate));
+            .Be(DateOnly.FromDateTime(DateTime.Now).AddDays(2)
+                .ToString(MaxDateAttribute.HtmlInputDate, CultureInfo.InvariantCulture));
     }
 
     [Test]

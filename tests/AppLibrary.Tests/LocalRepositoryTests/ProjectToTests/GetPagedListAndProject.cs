@@ -69,7 +69,7 @@ public class GetPagedListAndProject : TestsBase
     public async Task GivenAscSorting_ReturnsAscSortedList()
     {
         // Arrange
-        var expected = TestData.OrderBy(entity => entity.Note).ToList();
+        var expected = TestData.OrderBy(entity => entity.Note, StringComparer.OrdinalIgnoreCase).ToList();
         var paging = new PaginatedRequest(1, expected.Count, nameof(EntityWithChildProperty.Note));
 
         // Act
@@ -85,7 +85,7 @@ public class GetPagedListAndProject : TestsBase
     public async Task GivenDescSorting_ReturnsDescSortedList()
     {
         // Arrange
-        var expected = TestData.OrderByDescending(entity => entity.Note).ToList();
+        var expected = TestData.OrderByDescending(entity => entity.Note, StringComparer.OrdinalIgnoreCase).ToList();
         var paging = new PaginatedRequest(1, expected.Count, $"{nameof(EntityDto.Note)} desc");
 
         // Act

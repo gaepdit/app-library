@@ -1,4 +1,5 @@
 using GaEpd.AppLibrary.DataAttributes;
+using System.Globalization;
 
 namespace AppLibrary.Tests.DataAttributeTests;
 
@@ -13,7 +14,7 @@ public class MaxDateAttributeTests
         // Assert
         attribute.MaxDate.Should().Be(DateOnly.FromDateTime(DateTime.Now));
         attribute.MaxDateValue.Should().Be(
-            DateOnly.FromDateTime(DateTime.Now).ToString(MaxDateAttribute.HtmlInputDate));
+            DateOnly.FromDateTime(DateTime.Now).ToString(MaxDateAttribute.HtmlInputDate, CultureInfo.InvariantCulture));
     }
 
     [Test]
@@ -30,7 +31,7 @@ public class MaxDateAttributeTests
         // Assert
         attribute.MaxDate.Should().Be(new DateOnly(year, month, day));
         attribute.MaxDateValue.Should().Be(
-            new DateOnly(year, month, day).ToString(MaxDateAttribute.HtmlInputDate));
+            new DateOnly(year, month, day).ToString(MaxDateAttribute.HtmlInputDate, CultureInfo.InvariantCulture));
     }
 
     [Test]
@@ -44,7 +45,8 @@ public class MaxDateAttributeTests
 
         // Assert
         attribute.MaxDateValue.Should().Be(
-            DateOnly.FromDateTime(DateTime.Now).AddDays(delta).ToString(MaxDateAttribute.HtmlInputDate));
+            DateOnly.FromDateTime(DateTime.Now).AddDays(delta)
+                .ToString(MaxDateAttribute.HtmlInputDate, CultureInfo.InvariantCulture));
     }
 
     [Test]

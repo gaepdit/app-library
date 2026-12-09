@@ -7,7 +7,7 @@ public class GetOrderedList : TestsBase
     [Test]
     public async Task GetOrderedList_ReturnsAllEntities()
     {
-        var expected = TestData.OrderBy(entity => entity.Name);
+        var expected = TestData.OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase);
 
         var result = await Repository.GetOrderedListAsync();
 
@@ -27,7 +27,8 @@ public class GetOrderedList : TestsBase
     [Test]
     public async Task GetOrderedList_UsingPredicate_ReturnsCorrectEntities()
     {
-        var expected = TestData.Where(entity => entity.Name.Contains(UsefulSuffix)).OrderBy(entity => entity.Name);
+        var expected = TestData.Where(entity => entity.Name.Contains(UsefulSuffix))
+            .OrderBy(entity => entity.Name, StringComparer.OrdinalIgnoreCase);
 
         var result = await Repository.GetOrderedListAsync(entity => entity.Name.Contains(UsefulSuffix));
 
