@@ -14,11 +14,13 @@ public static class ApiUtilities
     /// <param name="apiUrl">The base URL for the API to connect to.</param>
     /// <param name="endpointPath">The relative path for the API endpoint to connect to.</param>
     /// <param name="clientName">A logical name for the <see cref="T:System.Net.Http.HttpClient" />.</param>
+    /// <param name="token"><see cref="CancellationToken"/></param>
     /// <typeparam name="T">The target type to deserialize the API data to.</typeparam>
     /// <returns>API data deserialized to the target type.</returns>
     public static Task<T?> FetchApiDataAsync<T>(this IHttpClientFactory httpClientFactory, string apiUrl,
-        string endpointPath, string clientName = "") =>
-        httpClientFactory.FetchApiDataAsync<T>(new Uri(Guard.NotNullOrWhiteSpace(apiUrl)), endpointPath, clientName);
+        string endpointPath, string clientName = "", CancellationToken token = default) =>
+        httpClientFactory.FetchApiDataAsync<T>(new Uri(Guard.NotNullOrWhiteSpace(apiUrl)), endpointPath, clientName,
+            token);
 
     /// <summary>
     /// Fetches JSON data from an API endpoint and deserializes it to the target type.
@@ -28,15 +30,16 @@ public static class ApiUtilities
     /// <param name="apiUrl">The base URL for the API to connect to.</param>
     /// <param name="endpointPath">The relative path for the API endpoint to connect to.</param>
     /// <param name="clientName">A logical name for the <see cref="T:System.Net.Http.HttpClient" />.</param>
+    /// <param name="token"><see cref="CancellationToken"/></param>
     /// <typeparam name="T">The target type to deserialize the API data to.</typeparam>
     /// <returns>API data deserialized to the target type.</returns>
     public static async Task<T?> FetchApiDataAsync<T>(this IHttpClientFactory httpClientFactory,
-        Uri apiUrl, string endpointPath, string clientName = "")
+        Uri apiUrl, string endpointPath, string clientName = "", CancellationToken token = default)
     {
         using var client = httpClientFactory.CreateClient(clientName);
-        using var response = await client.GetAsync(UrlCombine(apiUrl, endpointPath)).ConfigureAwait(false);
+        using var response = await client.GetAsync(UrlCombine(apiUrl, endpointPath), token).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<T>().ConfigureAwait(false);
+        return await response.Content.ReadFromJsonAsync<T>(token).ConfigureAwait(false);
     }
 
     /// <summary>
