@@ -3,25 +3,17 @@ using System.Text.Json.Serialization;
 
 namespace GaEpd.AppLibrary.Pagination;
 
-public class PaginatedResult<T> : IPaginatedResult<T>
+public class PaginatedResult<T>(IEnumerable<T> items, int totalCount, IPaginatedRequest paging)
+    : IPaginatedResult<T>
     where T : class
 {
-    public PaginatedResult(IEnumerable<T> items, int totalCount, IPaginatedRequest paging)
-    {
-        TotalCount = Guard.NotNegative(totalCount);
-        PageNumber = paging.PageNumber;
-        PageSize = paging.PageSize;
-
-        var itemsList = new List<T>();
-        itemsList.AddRange(items);
-        Items = itemsList;
-    }
-
-    public int TotalCount { get; }
-    public int PageSize { get; }
-    public int PageNumber { get; }
+    public IList<T> Items { get; } = (List<T>)[.. items];
+    public int TotalCount { get; } = Guard.NotNegative(totalCount);
+    public int PageSize { get; } = paging.PageSize;
+    public int PageNumber { get; } = paging.PageNumber;
 
     public int TotalPages => (int)Math.Ceiling(TotalCount / (double)PageSize);
+
     public int CurrentCount => Items.Count;
 
     [JsonIgnore]
@@ -41,6 +33,4 @@ public class PaginatedResult<T> : IPaginatedResult<T>
 
     [JsonIgnore]
     public int NextPageNumber => Math.Min(PageNumber + 1, TotalPages);
-
-    public IList<T> Items { get; }
 }
