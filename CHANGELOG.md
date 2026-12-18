@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.0] - 2026-12-18
+
+- Added DateTime to DateOnly conversion extensions.
+- Updated the API utilities to accept cancellation tokens.
+- Added support for .NET 11.
+- Removed support for .NET 8 & 9.
+- (.NET 10 is still supported.)
+
 ## [7.3.1] - 2026-10-14
 
 - Updated dependencies.
@@ -254,3 +262,4 @@ _Initial release._
 [7.2.2]: https://github.com/gaepdit/app-library/releases/tag/v7.2.2
 [7.3.0]: https://github.com/gaepdit/app-library/releases/tag/v7.3.0
 [7.3.1]: https://github.com/gaepdit/app-library/releases/tag/v7.3.1
+[7.4.0]: https://github.com/gaepdit/app-library/releases/tag/v7.4.0
